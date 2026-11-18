@@ -41,17 +41,13 @@ int main(int argc, char * argv[]) // receive number of players from the command 
     	cout << "Error: Number of players must be positive." << endl;
    		 return -1;
 	}
-
-	cout << "Player count is: " << num_players << endl;
 	
 	// need a pointer to point at a pointer
 	Bowling_Frame ** players = new Bowling_Frame*[num_players];
 	
 	for (int i = 0; i < num_players; i++)
 	{
-    	players[i] = new Bowling_Frame(1);
-		cout << "\nPlayer " << i + 1 << ":" << endl;
-		
+    	players[i] = new Bowling_Frame(1);		
 		Bowling_Frame * temp = players[i]; // points to previous frame
 	
 			for (int j = 2; j <= 10; j++)
@@ -71,6 +67,8 @@ int main(int argc, char * argv[]) // receive number of players from the command 
 	for (int i = 0; i < num_players; i++)
 		{
 			players[i] -> update_scores(); // call update scores method for the player
+
+			cout << "\nPlayer " << i + 1 << ":" << endl;
 			
 			//iterate through linked list and print values
 			Bowling_Frame * traverse = players[i];
