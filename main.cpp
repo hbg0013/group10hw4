@@ -55,6 +55,8 @@ int main(int argc, char * argv[]) // receive number of players from the command 
 																	 // creates a new frame on the heap with j representing the frame #
 					temp -> next_frame(new_frame); // method, takes in what you want it to point to
 					new_frame -> prev_frame(temp); // method, takes in what you want it to point to
+					
+					temp = new_frame; // move temp to new frame
 				}
 		
 	}
