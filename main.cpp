@@ -20,12 +20,46 @@ int current_game_total(Bowling_Frame * first_frame)
 	return game_total;	
 }
 
-int main()
-{
+int main(int argc, char * argv[]) // receive number of players from the command line
+// two params 
+//--> argument count -- argc, 
+// how many command line arguments were provided 
+//--> argument vector -- argv
+
+{ 
+	// print error message if command line argument not provided/ provided incorrectly
+	if (argc == 1)
+	{
+		cout << "Error: Please provide the number of players." << endl;
+		return -1;
+	}
+
+	
 	//make frames
 	Bowling_Frame * f1 = new Bowling_Frame(1);
 	Bowling_Frame * f2 = new Bowling_Frame(2);
 	Bowling_Frame * f3 = new Bowling_Frame(3);
+
+	int num_players  = stoi(argv[1]); // takes the command line argument and converts to an integer
+
+	for (int i = 0; i < num_players; i++)
+	{
+    	players[i] = new Bowling_Frame(1);
+		
+		Bowling_Frame * temp = players[i]; // points to previous frame
+	
+			for (int j = 2; j <= 10; j++)
+				{
+					
+					Bowling_Frame * new_frame = new Bowling_Frame(j); // declares a pointer to a bowling frame
+																	 // creates a new frame on the heap with j representing the frame #
+					temp -> next_frame(new_frame); // method, takes in what you want it to point to
+					new_frame -> prev_frame(temp); // method, takes in what you want it to point to
+				}
+		
+	}
+	
+
 
 	//link frames together
 	f1->next_frame(f2);
