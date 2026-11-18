@@ -41,6 +41,8 @@ int main(int argc, char * argv[]) // receive number of players from the command 
     	cout << "Error: Number of players must be positive." << endl;
    		 return -1;
 	}
+
+	cout << "Player count is: " << num_players << endl;
 	
 	// need a pointer to point at a pointer
 	Bowling_Frame ** players = new Bowling_Frame*[num_players];
