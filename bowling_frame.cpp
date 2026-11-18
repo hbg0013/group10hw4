@@ -1,4 +1,3 @@
-
 #include "bowling_frame.h"
 #include <random>
 
@@ -119,7 +118,7 @@ void Bowling_Frame::update_scores()
     if (score1_ == 10)
         strike_ = true;
 
-    // Frame 10
+    // Last frame
     if (frame_num_ == 10)
     {
         if (!roll_two_)
@@ -173,12 +172,14 @@ void Bowling_Frame::update_scores()
     if (next_frame_)
         next_frame_->update_scores();
 
-    // Calculate score
+    // Calculate frame score
     frame_score_ = score1_ + score2_;
 
+    // Spare bonus
     if (spare_ && next_frame_)
         frame_score_ = 10 + next_frame_->score1_;
 
+    // Strike bonus
     if (strike_ && next_frame_)
     {
         frame_score_ = 10 + next_frame_->score1_;
@@ -194,6 +195,7 @@ void Bowling_Frame::update_scores()
             frame_score_ += next_frame_->score2_;
     }
 }
+
 
 
 
