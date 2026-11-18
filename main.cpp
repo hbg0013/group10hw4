@@ -28,7 +28,7 @@ int main(int argc, char * argv[]) // receive number of players from the command 
 
 { 
 	// print error message if command line argument not provided/ provided incorrectly
-	if (argc == 1)
+	if (argc != 2)
 	{
 		cout << "Error: Please provide the number of players." << endl;
 		return -1;
@@ -41,6 +41,12 @@ int main(int argc, char * argv[]) // receive number of players from the command 
 
 	int num_players  = stoi(argv[1]); // takes the command line argument and converts to an integer
 
+	if (num_players <= 0)
+	{
+    	cout << "Error: Number of players must be positive." << endl;
+   		 return -1;
+	}
+	
 	// need a pointer to point at a pointer
 	Bowling_Frame ** players = new Bowling_Frame*[num_players];
 	
@@ -83,20 +89,31 @@ int main(int argc, char * argv[]) // receive number of players from the command 
 	for (int i = 0; i < num_players; i++)
 		{
 			players[i] -> update_scores(); // call update scores method for the player
-			cout << "Player " << i + 1 << " Total: "
-				 << current_game_total(players[i]) << endl;
-
+			
 			//iterate through linked list and print values
 			Bowling_Frame * traverse = players[i];
 
 			while(traverse)
 			{
 				cout << "Frame " << traverse->frame_num() << ": " << endl
-					 << " Score 1: " << traverse->score1() << endl
-					 << " Score 2: " << traverse->score2() << endl;
+					 << " Score 1: " << traverse->score1() << endl;
 
+				if (!traverse->strike() || traverse->frame_num() == 10)
+				{
+					 cout << " Score 2: " << traverse->score2() << endl;
+				}
+
+					if (traverse->frame_num() == 10 && (traverse->strike() || traverse->spare()))
+				{
+					cout << " Score 3: " << traverse->score3() << endl;
+				}
+
+				cout << " Frame Total: " << traverse->frame_score() << endl;
 				traverse = traverse->next_frame();
 			}
+			
+			cout << "Player " << i + 1 << " Total: "
+				 << current_game_total(players[i]) << endl;
 		}
 
 	//print values
@@ -112,6 +129,18 @@ int main(int argc, char * argv[]) // receive number of players from the command 
 	    // << " Score 1: " << f3->score1() << endl
 		// << " Score 2: " << f3->score2() << endl;
 
-	
+	for (int i = 0; i < num_players; i++)
+		{
+    		Bowling_Frame * temp = players[i];
+
+   			 while (temp)
+   			 {
+     		   Bowling_Frame * next = temp->next_frame();
+      		  delete temp;
+     		   temp = next;
+    		 }
+		}
+
+	delete[] players; // deallocate memory on the heap 
 	
 }
