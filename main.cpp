@@ -80,35 +80,38 @@ int main(int argc, char * argv[]) // receive number of players from the command 
 	//cout << "Frame 1,2,and 3 Total: " << current_game_total(f1) << endl;
 
 	// SET FRAME SCORES
-
 	for (int i = 0; i < num_players; i++)
 		{
-			players[i] -> update_scores();
+			players[i] -> update_scores(); // call update scores method for the player
+			cout << "Player " << i + 1 << " Total: "
+				 << current_game_total(players[i]) << endl;
+
+			//iterate through linked list and print values
+			Bowling_Frame * traverse = players[i];
+
+			while(traverse)
+			{
+				cout << "Frame " << traverse->frame_num() << ": " << endl
+					 << " Score 1: " << traverse->score1() << endl
+					 << " Score 2: " << traverse->score2() << endl;
+
+				traverse = traverse->next_frame();
+			}
 		}
 
 	//print values
-	cout << "Frame " << f1->frame_num() << ": " << endl
-		 << " Score 1: " << f1->score1() << endl
-		 << " Score 2: " << f1->score2() << endl;
+	//cout << "Frame " << f1->frame_num() << ": " << endl
+		// << " Score 1: " << f1->score1() << endl
+		// << " Score 2: " << f1->score2() << endl;
 
-	cout << "Frame " << f2->frame_num() << ": " << endl
-	     << " Score 1: " << f2->score1() << endl
-		 << " Score 2: " << f2->score2() << endl;
+	//cout << "Frame " << f2->frame_num() << ": " << endl
+	    // << " Score 1: " << f2->score1() << endl
+		// << " Score 2: " << f2->score2() << endl;
 
-	cout << "Frame " << f3->frame_num() << ": " << endl
-	     << " Score 1: " << f3->score1() << endl
-		 << " Score 2: " << f3->score2() << endl;
+	//cout << "Frame " << f3->frame_num() << ": " << endl
+	    // << " Score 1: " << f3->score1() << endl
+		// << " Score 2: " << f3->score2() << endl;
 
-	//iterate through linked list and print values
-	Bowling_Frame * traverse = f1;
 	
-	while(traverse)
-	{
-		cout << "Frame " << traverse->frame_num() << ": " << endl
-		 	 << " Score 1: " << traverse->score1() << endl
-		 	 << " Score 2: " << traverse->score2() << endl;
-
-		traverse = traverse->next_frame();
-	}
-
+	
 }
