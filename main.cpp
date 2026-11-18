@@ -31,7 +31,7 @@ int main(int argc, char * argv[]) // receive number of players from the command 
 	if (argc != 2)
 	{
 		cout << "Error: Please provide the number of players." << endl;
-		return -1;
+		return 0;
 	}
 	
 	//make frames
