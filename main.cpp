@@ -33,11 +33,6 @@ int main(int argc, char * argv[]) // receive number of players from the command 
 		cout << "Error: Please provide the number of players." << endl;
 		return 0;
 	}
-	
-	//make frames
-	//Bowling_Frame * f1 = new Bowling_Frame(1);
-	//Bowling_Frame * f2 = new Bowling_Frame(2);
-	//Bowling_Frame * f3 = new Bowling_Frame(3);
 
 	int num_players  = stoi(argv[1]); // takes the command line argument and converts to an integer
 
@@ -53,6 +48,7 @@ int main(int argc, char * argv[]) // receive number of players from the command 
 	for (int i = 0; i < num_players; i++)
 	{
     	players[i] = new Bowling_Frame(1);
+		cout << "\nPlayer " << i + 1 << ":" << endl;
 		
 		Bowling_Frame * temp = players[i]; // points to previous frame
 	
@@ -68,22 +64,6 @@ int main(int argc, char * argv[]) // receive number of players from the command 
 				}
 		
 	}
-
-	//link frames together
-	//f1->next_frame(f2);
-	//f2->next_frame(f3);
-	//f2->prev_frame(f1);
-	//f3->prev_frame(f2);	
-	//set frame scores	
-	//f1->update_scores();
-	//f1->update_scores();
-	//cout << "Frame 1 Total: " << current_game_total(f1) << endl;
-	//f1->update_scores();
-	//f1->update_scores();
-	//cout << "Frame 1 and 2 Total: " << current_game_total(f1) << endl;
-	//f1->update_scores();
-	//f1->update_scores();
-	//cout << "Frame 1,2,and 3 Total: " << current_game_total(f1) << endl;
 
 	// SET FRAME SCORES
 	for (int i = 0; i < num_players; i++)
@@ -115,19 +95,6 @@ int main(int argc, char * argv[]) // receive number of players from the command 
 			cout << "Player " << i + 1 << " Total: "
 				 << current_game_total(players[i]) << endl;
 		}
-
-	//print values
-	//cout << "Frame " << f1->frame_num() << ": " << endl
-		// << " Score 1: " << f1->score1() << endl
-		// << " Score 2: " << f1->score2() << endl;
-
-	//cout << "Frame " << f2->frame_num() << ": " << endl
-	    // << " Score 1: " << f2->score1() << endl
-		// << " Score 2: " << f2->score2() << endl;
-
-	//cout << "Frame " << f3->frame_num() << ": " << endl
-	    // << " Score 1: " << f3->score1() << endl
-		// << " Score 2: " << f3->score2() << endl;
 
 	for (int i = 0; i < num_players; i++)
 		{
