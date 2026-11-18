@@ -68,20 +68,23 @@ int main(int argc, char * argv[]) // receive number of players from the command 
 	//f2->next_frame(f3);
 	//f2->prev_frame(f1);
 	//f3->prev_frame(f2);	
-
 	//set frame scores	
-	f1->update_scores();
-	f1->update_scores();
-	cout << "Frame 1 Total: " << current_game_total(f1) << endl;
+	//f1->update_scores();
+	//f1->update_scores();
+	//cout << "Frame 1 Total: " << current_game_total(f1) << endl;
+	//f1->update_scores();
+	//f1->update_scores();
+	//cout << "Frame 1 and 2 Total: " << current_game_total(f1) << endl;
+	//f1->update_scores();
+	//f1->update_scores();
+	//cout << "Frame 1,2,and 3 Total: " << current_game_total(f1) << endl;
 
-	f1->update_scores();
-	f1->update_scores();
-	cout << "Frame 1 and 2 Total: " << current_game_total(f1) << endl;
+	// SET FRAME SCORES
 
-
-	f1->update_scores();
-	f1->update_scores();
-	cout << "Frame 1,2,and 3 Total: " << current_game_total(f1) << endl;
+	for (int i = 0; i < num_players; i++)
+		{
+			players[i] -> update_scores();
+		}
 
 	//print values
 	cout << "Frame " << f1->frame_num() << ": " << endl
