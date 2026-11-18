@@ -30,7 +30,7 @@ int main(int argc, char * argv[]) // receive number of players from the command 
 	// print error message if command line argument not provided/ provided incorrectly
 	if (argc != 2)
 	{
-		cout << "Error: Please provide the number of players." << endl;
+		cout << "Usage: ./a.out <num_players>" << endl;
 		return 0;
 	}
 
@@ -94,7 +94,7 @@ int main(int argc, char * argv[]) // receive number of players from the command 
 				traverse = traverse->next_frame();
 			}
 			
-			cout << "Player " << i + 1 << " Total: "
+			cout << "Total Game Score for Player " << i + 1 << ": "
 				 << current_game_total(players[i]) << endl;
 		}
 
