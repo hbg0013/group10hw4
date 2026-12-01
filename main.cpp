@@ -43,7 +43,7 @@ int main(int argc, char * argv[]) // argc -- num of command line arguments, INCL
 	if (num_players <= 0)
 	{
     	cout << "Error: Number of players must be positive." << endl;
-   		 return -1;
+   		 return 0;
 	}
 	
 	// need a pointer to point at a pointer
